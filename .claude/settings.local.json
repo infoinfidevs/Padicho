@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"d:\\\\NAVON\\\\infidevs\\\\Project\\\\Padicho\\\\padicho.html\")"
+    ]
+  }
+}

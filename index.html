@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padicho — Last-Minute Study Material · B.Com CA Sem IV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1a3a6b;--navy-lt:#2751a0;--gold:#b87333;--red:#c0392b;
+  --bg:#ffffff;--surface:#f7f6f3;--surface2:#eef1f7;
+  --text:#1a1a1a;--muted:#6b7280;--border:#ddd8ce;
+  --green:#166534;--amber:#92400e;--blue:#1e40af;--purple:#5b21b6;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+
+/* LAYOUT */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--navy);color:#fff;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;transition:.3s}
+.main{margin-left:260px;flex:1;min-width:0}
+
+/* SIDEBAR */
+.brand{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.brand h1{font-family:'Lora',serif;font-size:26px;font-weight:600;letter-spacing:-0.5px;color:#fff}
+.brand p{font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px;line-height:1.4}
+.nav-section{padding:12px 0 4px 20px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:500}
+.nav-item{display:block;padding:9px 20px;font-size:13px;color:rgba(255,255,255,0.8);cursor:pointer;transition:.15s;border-left:3px solid transparent;text-decoration:none}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,0.12);color:#fff;border-left-color:var(--gold)}
+.nav-item .icon{width:16px;display:inline-block;text-align:center;margin-right:8px;opacity:.7}
+
+/* TOP BAR */
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--navy)}
+.topbar-meta{font-size:12px;color:var(--muted)}
+.search-wrap{position:relative}
+.search-wrap input{border:1px solid var(--border);border-radius:8px;padding:7px 14px 7px 36px;font-size:13px;width:220px;outline:none;font-family:'DM Sans',sans-serif;background:var(--surface)}
+.search-wrap input:focus{border-color:var(--navy-lt);background:#fff}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+
+/* CONTENT */
+.content{padding:32px;max-width:900px}
+.section-page{display:none}
+.section-page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#2751a0 100%);border-radius:16px;padding:32px;color:#fff;margin-bottom:28px}
+.hero h2{font-family:'Lora',serif;font-size:28px;font-weight:600;margin-bottom:8px}
+.hero p{font-size:14px;opacity:.85;line-height:1.6}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.25);padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;transition:.15s}
+.chip:hover{background:rgba(255,255,255,0.25)}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.card-surface{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.page-title{font-family:'Lora',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.section-title{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--surface2)}
+.sub-title{font-size:14px;font-weight:600;color:var(--text);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.sub-title::before{content:'';width:3px;height:16px;background:var(--gold);border-radius:2px;flex-shrink:0}
+
+/* ANSWER BOXES */
+.answer{background:var(--surface);border-left:3px solid var(--navy);border-radius:0 8px 8px 0;padding:14px 16px;margin:8px 0;font-size:14px;line-height:1.75}
+.answer p{margin-bottom:8px;color:var(--text)}
+.answer p:last-child{margin-bottom:0}
+.answer ol,.answer ul{padding-left:1.3rem;color:var(--text)}
+.answer li{margin-bottom:4px;font-size:14px}
+.def-box{background:#eef1f7;border:1px solid #c7d2e8;border-radius:8px;padding:12px 16px;margin:8px 0;font-size:14px;color:var(--blue)}
+.def-box strong{font-weight:600;color:var(--navy)}
+
+/* BADGES */
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin-left:8px;vertical-align:middle}
+.b-red{background:#fef2f2;color:var(--red)}
+.b-green{background:#f0fdf4;color:var(--green)}
+.b-blue{background:#eff6ff;color:var(--blue)}
+.b-amber{background:#fffbeb;color:var(--amber)}
+.b-navy{background:var(--surface2);color:var(--navy)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+tr:nth-child(even) td{background:var(--surface)}
+tr:hover td{background:#eef1f7}
+
+/* PROBLEM BLOCKS */
+.problem-card{border:1px solid var(--border);border-radius:12px;margin-bottom:24px;overflow:hidden}
+.problem-header{background:var(--navy);color:#fff;padding:14px 20px;font-size:14px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.problem-body{padding:20px}
+.problem-given{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:14px;margin-bottom:16px;font-size:13px}
+.problem-given strong{color:var(--amber);display:block;margin-bottom:6px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.step{background:var(--surface);border-radius:8px;padding:14px;margin-bottom:10px;font-size:13.5px}
+.step-num{display:inline-block;background:var(--navy);color:#fff;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;font-size:11px;font-weight:600;margin-right:8px;flex-shrink:0}
+.ledger{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.ledger th{background:#374151;color:#fff;padding:8px 10px;font-weight:500}
+.ledger td{padding:7px 10px;border:1px solid var(--border)}
+.ledger .dr-side{background:#fef9f9}
+.ledger .cr-side{background:#f0fdf9}
+.ledger tfoot td{background:#1f2937;color:#fff;font-weight:600}
+.formula-pill{background:#eef1f7;border:1px solid #c7d2e8;border-radius:6px;padding:8px 14px;font-size:13px;font-family:monospace;color:var(--navy);margin:6px 0;display:block}
+.ans-highlight{background:#ecfdf5;border:1px solid #86efac;border-radius:6px;padding:8px 14px;font-size:14px;color:var(--green);font-weight:500;margin:8px 0}
+.fav{color:#166534}.adv{color:#991b1b}
+
+/* FORMULA SHEET */
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formula-card{background:var(--surface);border-radius:10px;padding:14px;border-left:3px solid var(--gold)}
+.formula-card .f-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:6px}
+.formula-card .f-eq{font-family:monospace;font-size:13px;color:var(--navy);line-height:1.6}
+
+/* HIGHLIGHTS */
+.must-read{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px 16px;font-size:13px;color:#7c2d12;margin-bottom:16px}
+.must-read strong{font-weight:600}
+
+/* HAMBURGER */
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:90}
+
+/* PRINT */
+@media print{.sidebar,.topbar{display:none}.main{margin-left:0}.section-page{display:block!important}}
+
+@media(max-width:768px){
+  .sidebar{left:-260px}.sidebar.open{left:0}
+  .main{margin-left:0}.hamburger{display:flex}
+  .content{padding:16px}.formula-grid{grid-template-columns:1fr}
+  .overlay.show{display:block}
+  .search-wrap input{width:160px}
+}
+
+/* ============ SUBJECTS LANDING PAGE ============ */
+.subjects-page{min-height:100vh;background:linear-gradient(180deg,#f7f6f3 0%,#eef1f7 100%);display:flex;flex-direction:column}
+.subjects-page.hidden{display:none}
+#subject-app{display:none}
+#subject-app.active{display:flex}
+
+.landing-nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.landing-nav .brand-mini{display:flex;align-items:center;gap:12px}
+.landing-nav .brand-mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--navy-lt));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Lora',serif;font-weight:600;font-size:18px}
+.landing-nav .brand-text h1{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--navy);letter-spacing:-0.3px;line-height:1.1}
+.landing-nav .brand-text p{font-size:11px;color:var(--muted);margin-top:2px}
+.landing-nav .nav-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:14px}
+.landing-nav .nav-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}
+
+.landing-hero{padding:56px 28px 32px;text-align:center;max-width:880px;margin:0 auto}
+.landing-hero .eyebrow{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:20px;margin-bottom:20px}
+.landing-hero h2{font-family:'Lora',serif;font-size:42px;line-height:1.15;font-weight:600;color:var(--navy);letter-spacing:-1px;margin-bottom:14px}
+.landing-hero h2 .accent{color:var(--gold);font-style:italic}
+.landing-hero p{font-size:15px;color:var(--muted);max-width:580px;margin:0 auto;line-height:1.7}
+.landing-hero .meta-row{display:flex;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap}
+.landing-hero .meta-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.landing-hero .meta-item strong{color:var(--navy);font-weight:600}
+
+.subjects-search{max-width:520px;margin:0 auto 40px;padding:0 28px;width:100%}
+.subjects-search-wrap{position:relative}
+.subjects-search-wrap input{width:100%;border:1px solid var(--border);background:#fff;border-radius:12px;padding:14px 18px 14px 46px;font-size:14px;outline:none;font-family:'DM Sans',sans-serif;box-shadow:0 1px 2px rgba(0,0,0,0.04);transition:.15s}
+.subjects-search-wrap input:focus{border-color:var(--navy-lt);box-shadow:0 0 0 3px rgba(39,81,160,0.1)}
+.subjects-search-wrap .s-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+
+.subjects-section-label{max-width:1100px;margin:0 auto;padding:0 28px 14px;display:flex;align-items:center;justify-content:space-between}
+.subjects-section-label h3{font-family:'Lora',serif;font-size:18px;color:var(--navy);font-weight:600}
+.subjects-section-label .count{font-size:12px;color:var(--muted)}
+
+.subjects-grid{max-width:1100px;margin:0 auto;padding:0 28px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.subject-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:14px;position:relative;text-decoration:none;color:inherit;min-height:200px}
+.subject-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(26,58,107,0.12);border-color:var(--navy-lt)}
+.subject-card.locked{cursor:not-allowed;opacity:.72}
+.subject-card.locked:hover{transform:none;box-shadow:0 1px 2px rgba(0,0,0,0.03);border-color:var(--border)}
+.subject-card .sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.subject-card .sc-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.subject-card .sc-icon.ic-navy{background:#eef1f7;color:var(--navy)}
+.subject-card .sc-icon.ic-gold{background:#fef3e6;color:var(--gold)}
+.subject-card .sc-icon.ic-green{background:#e8f5ee;color:var(--green)}
+.subject-card .sc-icon.ic-red{background:#fdecea;color:var(--red)}
+.subject-card .sc-icon.ic-purple{background:#f0e7fa;color:var(--purple)}
+.subject-card .sc-icon.ic-blue{background:#e6effc;color:var(--blue)}
+.subject-card .sc-badge{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;font-weight:600;flex-shrink:0}
+.subject-card .sc-badge.ready{background:#dcfce7;color:#166534}
+.subject-card .sc-badge.soon{background:#f1f5f9;color:#64748b}
+.subject-card h4{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--navy);line-height:1.3}
+.subject-card .sc-desc{font-size:13px;color:var(--muted);line-height:1.5;flex-grow:1}
+.subject-card .sc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--surface2);font-size:12px;color:var(--muted)}
+.subject-card .sc-stats{display:flex;gap:14px}
+.subject-card .sc-stats span{display:inline-flex;align-items:center;gap:4px}
+.subject-card .sc-arrow{color:var(--navy);font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:4px}
+.subject-card:hover .sc-arrow{gap:8px}
+.subject-card.locked .sc-arrow{color:var(--muted)}
+.subject-card .sc-body{display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.subject-card .sc-course-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.subject-card .sc-exam-cell{display:flex;flex-direction:column;gap:3px}
+.subject-card .sc-date{font-size:12px;color:var(--text);font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.subject-card .sc-countdown{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.subject-card .sc-countdown.today{color:var(--red)}
+.subject-card .sc-countdown.tomorrow{color:var(--amber)}
+.subject-card .sc-countdown.upcoming{color:var(--blue)}
+.subject-card .sc-countdown.past{color:var(--muted);text-decoration:line-through}
+.subject-card.urgent-next{border-color:#fde68a;background:linear-gradient(180deg,#fffdf5 0%,#fff 60%);box-shadow:0 4px 16px rgba(184,115,51,0.08)}
+.subject-card.urgent-next .sc-badge.ready{background:#fef3c7;color:#92400e}
+.subject-card.urgent-next::before{content:'NEXT UP';position:absolute;top:-9px;left:18px;background:var(--gold);color:#fff;font-size:9px;font-weight:700;letter-spacing:1.2px;padding:3px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(184,115,51,0.35)}
+
+/* ============ WATERMARK ============ */
+.watermark{position:fixed;bottom:14px;right:14px;font-size:10.5px;color:rgba(26,58,107,0.55);background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 12px;border-radius:20px;border:1px solid rgba(26,58,107,0.12);z-index:9999;font-weight:500;letter-spacing:.4px;pointer-events:none;user-select:none;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.watermark strong{color:var(--navy);font-weight:700}
+@media print{.watermark{display:none}}
+
+.landing-footer{margin-top:auto;padding:24px 28px;border-top:1px solid var(--border);background:#fff;text-align:center;font-size:12px;color:var(--muted)}
+.landing-footer strong{color:var(--navy)}
+
+/* ============ SUBJECT-VIEW POLISH (back button, etc.) ============ */
+.back-to-subjects{display:flex;align-items:center;gap:8px;padding:14px 20px;color:rgba(255,255,255,0.7);font-size:12px;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.1);transition:.15s;letter-spacing:.3px}
+.back-to-subjects:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.back-to-subjects .arrow{font-size:14px;transition:.2s}
+.back-to-subjects:hover .arrow{transform:translateX(-3px)}
+
+@media(max-width:768px){
+  .landing-hero{padding:36px 20px 24px}
+  .landing-hero h2{font-size:30px}
+  .subjects-grid{grid-template-columns:1fr;padding:0 20px 40px}
+  .subjects-section-label{padding:0 20px 14px}
+  .subjects-search{padding:0 20px}
+  .landing-nav{padding:12px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== SUBJECTS LANDING ===================== -->
+<div id="subjects-page" class="subjects-page">
+
+  <nav class="landing-nav">
+    <div class="brand-mini">
+      <div class="brand-mark">P</div>
+      <div class="brand-text">
+        <h1>Padicho</h1>
+        <p>Last-minute exam prep</p>
+      </div>
+    </div>
+    <div class="nav-meta">
+      <span><span class="dot"></span>Offline ready</span>
+      <span>FYUGP 2024</span>
+    </div>
+  </nav>
+
+  <div class="landing-hero">
+    <span class="eyebrow">B.Com · Sem IV · Exam Mode</span>
+    <h2>Everything you need for <span class="accent">tomorrow's exam</span>.</h2>
+    <p>Hand-picked theory, essays, definitions, formulas and solved problems — all in one file, no internet required.</p>
+    <div class="meta-row">
+      <span class="meta-item">📚 <strong>1</strong> subject ready</span>
+      <span class="meta-item">📝 <strong>14</strong> topics covered</span>
+      <span class="meta-item">🔢 <strong>7</strong> solved problems</span>
+    </div>
+  </div>
+
+  <div class="subjects-search">
+    <div class="subjects-search-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects(this.value)">
+    </div>
+  </div>
+
+  <div class="subjects-section-label">
+    <h3>Exam Schedule</h3>
+    <span class="count" id="subjectCount">6 papers</span>
+  </div>
+
+  <div class="subjects-grid" id="subjectsGrid">
+
+    <div class="subject-card locked" data-exam="2026-05-11" data-name="corporate regulations company law">
+      <div class="sc-top">
+        <div class="sc-icon ic-red">⚖️</div>
+        <span class="sc-badge soon">Coming Soon</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">Major 1</span>
+        <h4>Corporate Regulations</h4>
+        <div class="sc-desc">Companies Act, corporate governance, directors &amp; meetings, winding up provisions.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 11 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-11"></span>
+        </div>
+        <span class="sc-arrow">Locked</span>
+      </div>
+    </div>
+
+    <a class="subject-card" data-exam="2026-05-12" data-name="cost accounting applied costing control" onclick="openSubject('costing')">
+      <div class="sc-top">
+        <div class="sc-icon ic-navy">📊</div>
+        <span class="sc-badge ready">Ready</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">Major 2</span>
+        <h4>Cost Accounting</h4>
+        <div class="sc-desc">Applied Costing &amp; Control — cost concepts, job &amp; process costing, budgets, standard costing, variance analysis.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 12 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-12"></span>
+        </div>
+        <span class="sc-arrow">Open →</span>
+      </div>
+    </a>
+
+    <div class="subject-card locked" data-exam="2026-05-13" data-name="business statistics probability regression">
+      <div class="sc-top">
+        <div class="sc-icon ic-blue">📈</div>
+        <span class="sc-badge soon">Coming Soon</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">Major 3</span>
+        <h4>Business Statistics</h4>
+        <div class="sc-desc">Measures of central tendency &amp; dispersion, correlation, regression, probability, index numbers.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 13 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-13"></span>
+        </div>
+        <span class="sc-arrow">Locked</span>
+      </div>
+    </div>
+
+    <div class="subject-card locked" data-exam="2026-05-18" data-name="english vac value added">
+      <div class="sc-top">
+        <div class="sc-icon ic-green">✍️</div>
+        <span class="sc-badge soon">Coming Soon</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">VAC 2</span>
+        <h4>English</h4>
+        <div class="sc-desc">Value-Added Course — comprehension, composition, grammar &amp; communication skills.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 18 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-18"></span>
+        </div>
+        <span class="sc-arrow">Locked</span>
+      </div>
+    </div>
+
+    <div class="subject-card locked" data-exam="2026-05-19" data-name="language malayalam german vac">
+      <div class="sc-top">
+        <div class="sc-icon ic-purple">🌐</div>
+        <span class="sc-badge soon">Coming Soon</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">VAC 3</span>
+        <h4>Language</h4>
+        <div class="sc-desc">Malayalam / German — literature, grammar &amp; translation as per chosen second language.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 19 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-19"></span>
+        </div>
+        <span class="sc-arrow">Locked</span>
+      </div>
+    </div>
+
+    <div class="subject-card locked" data-exam="2026-05-20" data-name="english 2 sec skill enhancement">
+      <div class="sc-top">
+        <div class="sc-icon ic-gold">📝</div>
+        <span class="sc-badge soon">Coming Soon</span>
+      </div>
+      <div class="sc-body">
+        <span class="sc-course-tag">SEC 1</span>
+        <h4>English 2</h4>
+        <div class="sc-desc">Skill Enhancement Course — advanced writing, presentation skills &amp; business communication.</div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-exam-cell">
+          <span class="sc-date">📅 20 May 2026</span>
+          <span class="sc-countdown" data-d="2026-05-20"></span>
+        </div>
+        <span class="sc-arrow">Locked</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="landing-footer">
+    Built for B.Com Sem IV · <strong>Padicho</strong> — share this file with your batch, works offline in any browser.
+  </div>
+</div>
+
+<!-- Persistent watermark across both views -->
+<div class="watermark">Built by <strong>Navon</strong></div>
+
+<!-- ===================== SUBJECT VIEW (Applied Costing & Control) ===================== -->
+<div class="layout" id="subject-app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <a class="back-to-subjects" onclick="backToSubjects()">
+    <span class="arrow">←</span> All Subjects
+  </a>
+  <div class="brand">
+    <h1>Padicho</h1>
+    <p>Major 2 · Cost Accounting<br>B.Com Sem IV · Exam 12 May 2026</p>
+  </div>
+
+  <div class="nav-section">Quick Access</div>
+  <a class="nav-item active" onclick="show('home',this)">🏠<span class="icon"></span> Home</a>
+  <a class="nav-item" onclick="show('formulas',this)">📐 Formula Sheet</a>
+  <a class="nav-item" onclick="show('definitions',this)">📖 2-Mark Definitions</a>
+
+  <div class="nav-section">Module 1 · Introduction</div>
+  <a class="nav-item" onclick="show('intro',this)">Introduction to Cost Accounting</a>
+  <a class="nav-item" onclick="show('classification',this)">Cost Classification</a>
+  <a class="nav-item" onclick="show('costsheet',this)">Cost Sheet</a>
+
+  <div class="nav-section">Module 4 · Methods</div>
+  <a class="nav-item" onclick="show('job',this)">Job &amp; Batch Costing</a>
+  <a class="nav-item" onclick="show('contract',this)">Contract Costing</a>
+  <a class="nav-item" onclick="show('process',this)">Process Costing</a>
+  <a class="nav-item" onclick="show('service',this)">Service Costing</a>
+
+  <div class="nav-section">Module 5 · Cost Control</div>
+  <a class="nav-item" onclick="show('budget',this)">Budgets &amp; Budgetary Control</a>
+  <a class="nav-item" onclick="show('standard',this)">Standard Costing</a>
+  <a class="nav-item" onclick="show('variance',this)">Variance Analysis</a>
+
+  <div class="nav-section">Practice</div>
+  <a class="nav-item" onclick="show('problems',this)">🔢 Solved Problems</a>
+</nav>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+    <span class="topbar-title" id="topbar-title">Home</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search topics..." id="searchInput" oninput="searchContent(this.value)">
+    </div>
+    <span class="topbar-meta">FYUGP 2024</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ===================== HOME ===================== -->
+<div id="home" class="section-page active">
+  <div class="hero">
+    <h2>Ready for Tomorrow's Exam? 📚</h2>
+    <p>All theory, essays, definitions, problems and formulas in one place. Share this file with your friends — open it in any browser, no internet needed.</p>
+    <div class="quick-chips">
+      <span class="chip" onclick="show('problems',null)">🔢 Jump to Problems</span>
+      <span class="chip" onclick="show('formulas',null)">📐 Formula Sheet</span>
+      <span class="chip" onclick="show('definitions',null)">📖 Quick Definitions</span>
+      <span class="chip" onclick="show('budget',null)">🏦 Budget Essays</span>
+      <span class="chip" onclick="show('process',null)">⚙️ Process Costing</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Most Expected Topics 🔥</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Topic</th><th>Type</th><th>Marks</th><th>Priority</th></tr>
+      <tr><td>Process Costing — Theory + Problem</td><td>Essay + Numerical</td><td>10</td><td><span class="badge b-red">Must Do</span></td></tr>
+      <tr><td>Budgetary Control — Full Essay</td><td>Essay</td><td>10</td><td><span class="badge b-red">Must Do</span></td></tr>
+      <tr><td>Standard Costing vs Budgetary Control</td><td>Difference Table</td><td>5–10</td><td><span class="badge b-red">Must Do</span></td></tr>
+      <tr><td>Factors for installing Costing System</td><td>Essay (PY)</td><td>10</td><td><span class="badge b-red">Must Do</span></td></tr>
+      <tr><td>Material &amp; Labour Variance Problems</td><td>Numerical</td><td>10</td><td><span class="badge b-red">Must Do</span></td></tr>
+      <tr><td>Contract Costing — Profit Treatment</td><td>Theory + Numerical</td><td>5–10</td><td><span class="badge b-amber">Important</span></td></tr>
+      <tr><td>Fixed vs Flexible Budget</td><td>Difference Table</td><td>5</td><td><span class="badge b-amber">Important</span></td></tr>
+      <tr><td>Job Costing vs Contract Costing</td><td>Difference Table</td><td>5</td><td><span class="badge b-amber">Important</span></td></tr>
+      <tr><td>ZBB vs Traditional Budgeting</td><td>Difference Table</td><td>5</td><td><span class="badge b-blue">Good to Know</span></td></tr>
+      <tr><td>Normal Loss vs Abnormal Loss</td><td>Difference + Definition</td><td>2–5</td><td><span class="badge b-blue">Good to Know</span></td></tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INTRO ===================== -->
+<div id="intro" class="section-page">
+  <div class="page-title">Introduction to Cost Accounting</div>
+  <div class="page-sub">Module 1 · Full Essay Answers</div>
+
+  <div class="must-read">⭐ <strong>Factors for installing a costing system</strong> and <strong>Methods of Costing</strong> are marked as Previous Year Essay Questions in your notes. Both are very likely to appear.</div>
+
+  <div class="card">
+    <div class="section-title">Q. Define Cost Accounting. State its objectives and functions. <span class="badge b-red">10 Mark Essay</span></div>
+    <div class="sub-title">Introduction / Definition</div>
+    <div class="answer">
+      <p><strong>Cost</strong> refers to the total expenditure incurred on the production and sale of articles or services.</p>
+      <p><strong>Costing</strong> refers to the techniques and process of ascertaining costs.</p>
+      <p><strong>Cost Accounting</strong> may be defined as a formal accounting system established for the purpose of recording, analysing, and estimating costs. It helps management to ascertain the cost of production, fix selling prices, measure efficiency, and take sound business decisions.</p>
+    </div>
+    <div class="sub-title">Objectives / Purpose of Cost Accounting</div>
+    <div class="answer">
+      <ol>
+        <li>To <strong>ascertain the cost</strong> of each product, process, job or service accurately.</li>
+        <li>To <strong>control cost</strong> by comparing actual costs with predetermined standards.</li>
+        <li>To <strong>determine the selling price</strong> of products on a scientific basis.</li>
+        <li>To <strong>measure efficiency</strong> of operations, workers and departments.</li>
+        <li>To <strong>control and reduce wastage</strong> of materials, labour and overhead.</li>
+        <li>To provide cost data for <strong>fixation of selling price</strong>.</li>
+        <li>To ascertain the <strong>profitability</strong> of each product, job, process or department.</li>
+        <li>To <strong>advise management</strong> on future expansion and investment policies.</li>
+        <li>To provide a <strong>perpetual inventory</strong> of stores and other materials.</li>
+        <li>To assist in <strong>profit planning</strong> and decision making.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Functions of Cost Accounting</div>
+    <div class="answer">
+      <ol>
+        <li>Ascertainment of accurate cost of each job, product and process.</li>
+        <li>Assists management in decision making (make or buy, accept or reject orders).</li>
+        <li>Helps in formulation of pricing and production policies.</li>
+        <li>Ensures optimum utilization of available resources.</li>
+        <li>Enables effective cost control through comparison of actual vs standard.</li>
+        <li>Facilitates inter-firm and intra-firm comparison.</li>
+        <li>Helps in implementation of incentive wage systems.</li>
+        <li>Provides cost data to government, trade unions and other parties.</li>
+        <li>Helps in fixing prices of goods or services.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Advantages of Cost Accounting</div>
+    <div class="answer">
+      <ol>
+        <li>Helps in making accurate estimates for future production.</li>
+        <li>Eliminates wastage of materials, time and resources.</li>
+        <li>Makes comparison between departments, firms and periods possible.</li>
+        <li>Helps in effective inventory control.</li>
+        <li>Provides data for periodic profit and loss accounts.</li>
+        <li>Helps in determining efficiency of each department and worker.</li>
+        <li>Provides basis for continuous employment and fair remuneration.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Limitations / Disadvantages of Cost Accounting</div>
+    <div class="answer">
+      <ol>
+        <li>Lacks uniform procedure — different firms use different methods.</li>
+        <li>Very costly to install and maintain; involves heavy expenditure.</li>
+        <li>Not affordable for small business enterprises.</li>
+        <li>Modern methods of costing are inapplicable to many industries.</li>
+        <li>Based on certain conventions and assumptions that may not always hold.</li>
+        <li>Confusion regarding treatment of non-cost items.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Difference between Financial Accounting and Cost Accounting</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Financial Accounting</th><th>Cost Accounting</th></tr>
+      <tr><td>Purpose</td><td>To record all financial transactions completely</td><td>To reduce and control cost</td></tr>
+      <tr><td>Scope</td><td>Covers the whole business</td><td>Only a part of total accounts</td></tr>
+      <tr><td>Stock valuation</td><td>At cost or market price (whichever is lower)</td><td>At cost price only</td></tr>
+      <tr><td>Transactions</td><td>Concerned with external transactions</td><td>Concerned with internal transactions</td></tr>
+      <tr><td>Cost recording</td><td>Only historical costs are recorded</td><td>Both historical and predetermined costs</td></tr>
+      <tr><td>Profit disclosure</td><td>Discloses net profit/loss of whole business</td><td>Discloses profit/loss of each product or process</td></tr>
+      <tr><td>Forecasting</td><td>Not possible</td><td>Possible through budgeting</td></tr>
+      <tr><td>Information</td><td>Only monetary information</td><td>Both monetary and non-monetary (physical units)</td></tr>
+      <tr><td>Guidance (GAAP)</td><td>Guided by GAAP</td><td>No specific legal guidance</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Q. Explain the factors to be considered before installing a costing system. <span class="badge b-red">PY Essay · 10 Marks</span></div>
+    <div class="answer">
+      <p>Before installing a cost accounting system, the following factors must be carefully considered:</p>
+      <ol>
+        <li><strong>History of the Business Unit:</strong> The age, background and growth pattern of the business must be studied to understand its existing cost structure.</li>
+        <li><strong>Nature of the Business Unit:</strong> Whether the business is manufacturing, trading or service-oriented determines the type of costing system suitable.</li>
+        <li><strong>Object of the Business Unit:</strong> The goals and objectives of management influence what kind of cost information is required.</li>
+        <li><strong>Range of the Product:</strong> The number and variety of products manufactured determines the complexity of the cost system needed.</li>
+        <li><strong>Area of Control to be Exercised:</strong> The extent to which management wishes to control operations guides the level of detail required in cost records.</li>
+        <li><strong>Responsibility Accounting:</strong> Identifying responsibility centres and fixing accountability helps design a cost system that holds managers responsible.</li>
+        <li><strong>Organisational Factors:</strong> The size, structure and departmental layout of the organisation determines how cost centres are established.</li>
+        <li><strong>Technical Considerations:</strong> The production technology used (batch, process, job) determines the method of costing appropriate.</li>
+        <li><strong>Selling and Distribution Methods:</strong> The channels used for sale and distribution affect how selling overhead is collected and allocated.</li>
+        <li><strong>Uniformity:</strong> The costing system should be capable of providing uniform and comparable data across departments and periods.</li>
+        <li><strong>Practical Considerations:</strong> The system should be practical, economical and simple to operate without excessive clerical burden.</li>
+        <li><strong>Reporting:</strong> The frequency, format and nature of cost reports required by management must be considered.</li>
+        <li><strong>Types and Methods of Costing:</strong> The appropriate method — job, process, contract, service, batch — must be selected based on the nature of production.</li>
+        <li><strong>Cost Records and Cost Books:</strong> The type of cost records, ledgers and subsidiary books to be maintained should be determined in advance.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Q. Explain the various Methods and Techniques of Costing. <span class="badge b-red">PY Essay · 10 Marks</span></div>
+    <div class="sub-title">Methods of Costing</div>
+    <div class="answer">
+      <ol>
+        <li><strong>Job Costing:</strong> Used where work consists of separate, distinct jobs or orders. Each job is treated as a cost unit. Suitable for printing, furniture, engineering workshops.</li>
+        <li><strong>Batch Costing:</strong> A type of job costing where cost is ascertained for a group (batch) of identical units produced together. Suitable for pharmaceutical and garment industries.</li>
+        <li><strong>Contract Costing:</strong> Used in construction industries like buildings, roads, bridges and dams. Each contract is a cost unit and work is executed at the client's site.</li>
+        <li><strong>Process Costing:</strong> Used where goods are manufactured through a series of continuous processes. Products are uniform and indistinguishable. Suitable for chemicals, paper, textiles, oil refining.</li>
+        <li><strong>Unit / Single Costing:</strong> Used to ascertain the cost of producing a single unit of output. Suitable for mining, brewing and cement production.</li>
+        <li><strong>Operating / Service Costing:</strong> Used to ascertain the cost of rendering a service rather than producing goods. Suitable for transport, hospitals, hotels, electricity companies.</li>
+        <li><strong>Operation Costing:</strong> Determination of cost per operation rather than per process. Suitable for toy making, leather and boot manufacturing.</li>
+        <li><strong>Multiple Costing:</strong> Combination of two or more methods used where a product consists of many components assembled together. Suitable for automobiles, computers, heavy machinery.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Techniques of Costing</div>
+    <div class="answer">
+      <ol>
+        <li><strong>Marginal Costing:</strong> Only variable costs are charged to cost units; fixed costs are treated as period costs and written off against contribution.</li>
+        <li><strong>Standard Costing:</strong> A predetermined cost is set as the benchmark and actual costs are compared against it. Variance analysis is used for control.</li>
+        <li><strong>Budgetary Control:</strong> Future costs and revenues are estimated in the form of budgets and actual performance is compared against them.</li>
+        <li><strong>Absorption Costing:</strong> Total cost (both fixed and variable) is charged to cost units. Also called full costing.</li>
+        <li><strong>Uniform Costing:</strong> Several undertakings in the same industry use the same costing principles and practices for comparison purposes.</li>
+        <li><strong>Direct Costing:</strong> Only direct variable manufacturing costs are assigned to inventory and cost of goods sold.</li>
+        <li><strong>Historical Costing:</strong> Costs are ascertained after they have actually been incurred. Useful for comparison but not for control.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CLASSIFICATION ===================== -->
+<div id="classification" class="section-page">
+  <div class="page-title">Cost Classification</div>
+  <div class="page-sub">Module 1 · Important Definitions and Differences</div>
+  <div class="card">
+    <div class="section-title">Types of Costs</div>
+    <div class="def-box"><strong>Direct Cost:</strong> Costs that can be directly identified and traced to a specific product, job or cost unit. E.g., raw materials, direct wages.</div>
+    <div class="def-box"><strong>Indirect Cost (Overhead):</strong> Costs that cannot be directly traced to a specific cost unit and are incurred for the benefit of several cost centres. E.g., factory rent, supervisor salary.</div>
+    <div class="def-box"><strong>Fixed Cost:</strong> Costs that remain constant regardless of changes in the level of output during a period. E.g., factory rent, depreciation.</div>
+    <div class="def-box"><strong>Variable Cost:</strong> Costs that change in direct proportion to changes in the level of production. E.g., raw materials, direct wages (piecework).</div>
+    <div class="def-box"><strong>Semi-variable Cost:</strong> Costs that are partly fixed and partly variable. They change with output but not in direct proportion. E.g., electricity charges (fixed minimum + variable units).</div>
+    <div class="def-box"><strong>Product Cost:</strong> Costs traceable to a product; treated as assets (inventory) until the product is sold. E.g., direct materials, manufacturing overhead.</div>
+    <div class="def-box"><strong>Period Cost:</strong> Costs that are incurred for a time period and charged to P&amp;L as expense. E.g., administrative expenses, selling expenses.</div>
+    <div class="def-box"><strong>Sunk Cost:</strong> A cost already incurred in the past that is not recoverable and therefore not relevant for future decision making.</div>
+    <div class="def-box"><strong>Opportunity Cost:</strong> The value of the benefit foregone or sacrificed when choosing one alternative course of action over another.</div>
+
+    <div class="sub-title">Difference between Product Cost and Period Cost</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Product Cost</th><th>Period Cost</th></tr>
+      <tr><td>Nature</td><td>Variable cost (manufacturing)</td><td>Fixed cost (non-manufacturing)</td></tr>
+      <tr><td>Charged to</td><td>Charged to product or service</td><td>Not charged to product</td></tr>
+      <tr><td>Treatment</td><td>Shown as inventory (asset)</td><td>Written off as expense in P&amp;L</td></tr>
+      <tr><td>Examples</td><td>Raw material, direct labour</td><td>Admin expenses, selling costs</td></tr>
+    </table></div>
+
+    <div class="sub-title">Difference between Cost Centre and Profit Centre</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Cost Centre</th><th>Profit Centre</th></tr>
+      <tr><td>Autonomy</td><td>Not autonomous</td><td>Autonomous unit</td></tr>
+      <tr><td>Purpose</td><td>Created for cost control and accounting convenience</td><td>Created due to decentralisation of operations</td></tr>
+      <tr><td>Target</td><td>Does not have a profit target</td><td>Has a profit target</td></tr>
+      <tr><td>Nature</td><td>A segment or department</td><td>A business unit generating both revenue and costs</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===================== COST SHEET ===================== -->
+<div id="costsheet" class="section-page">
+  <div class="page-title">Cost Sheet</div>
+  <div class="page-sub">Module 1 · Format and Explanation</div>
+  <div class="card">
+    <div class="section-title">Cost Sheet Format (Standard)</div>
+    <div class="table-wrap"><table>
+      <tr><th>Item</th><th>Amount (₹)</th><th>Amount (₹)</th></tr>
+      <tr><td>Raw Materials / Direct Materials</td><td>×××</td><td></td></tr>
+      <tr><td>Direct Labour / Direct Wages</td><td>×××</td><td></td></tr>
+      <tr><td>Direct Expenses</td><td>×××</td><td></td></tr>
+      <tr><td><strong>PRIME COST</strong></td><td></td><td><strong>×××</strong></td></tr>
+      <tr><td>Add: Factory / Works Overhead</td><td>×××</td><td></td></tr>
+      <tr><td><strong>WORKS COST / FACTORY COST</strong></td><td></td><td><strong>×××</strong></td></tr>
+      <tr><td>Add: Administration &amp; Office Overhead</td><td>×××</td><td></td></tr>
+      <tr><td><strong>COST OF PRODUCTION</strong></td><td></td><td><strong>×××</strong></td></tr>
+      <tr><td>Add: Opening Stock of Finished Goods</td><td>×××</td><td></td></tr>
+      <tr><td>Less: Closing Stock of Finished Goods</td><td>(×××)</td><td></td></tr>
+      <tr><td>Add: Selling &amp; Distribution Overhead</td><td>×××</td><td></td></tr>
+      <tr><td><strong>COST OF SALES / TOTAL COST</strong></td><td></td><td><strong>×××</strong></td></tr>
+      <tr><td>Add: Profit</td><td>×××</td><td></td></tr>
+      <tr><td><strong>SELLING PRICE / SALES</strong></td><td></td><td><strong>×××</strong></td></tr>
+    </table></div>
+
+    <div class="sub-title">Elements of Cost</div>
+    <div class="answer">
+      <ol>
+        <li><strong>Direct Material:</strong> Raw materials directly used in production and identifiable with a specific product. E.g., wood in furniture making.</li>
+        <li><strong>Indirect Material:</strong> Materials used in production but not directly traceable to a product. E.g., glue, oil, cleaning supplies.</li>
+        <li><strong>Direct Labour:</strong> Effort of employees directly involved in converting raw materials into finished goods. E.g., machine operators, assembly workers.</li>
+        <li><strong>Direct Expenses:</strong> Expenses other than materials and labour that are directly chargeable to a product. E.g., hire of special machinery for a job.</li>
+        <li><strong>Overhead:</strong> Aggregate of all indirect costs — indirect material + indirect labour + indirect expenses. Classified as Factory, Admin and Selling overhead.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== JOB COSTING ===================== -->
+<div id="job" class="section-page">
+  <div class="page-title">Job Costing &amp; Batch Costing</div>
+  <div class="page-sub">Module 4 · Full Essay Answers</div>
+  <div class="card">
+    <div class="section-title">Q. Explain Job Costing — features, advantages, disadvantages and procedure. <span class="badge b-amber">10 Mark Essay</span></div>
+    <div class="def-box"><strong>Job Costing:</strong> A method of costing used to ascertain the costs of an individual job, work order or project separately. Each job is distinct and is treated as a separate cost unit.</div>
+    <div class="sub-title">Features of Job Costing</div>
+    <div class="answer"><ol>
+      <li>Each job is treated as a separate cost unit.</li>
+      <li>Production is not continuous — it is done according to specific customer orders.</li>
+      <li>Each job is unique and differs from other jobs in nature, size and cost.</li>
+      <li>A separate <strong>job cost sheet</strong> is prepared for each job to record all costs.</li>
+      <li>The duration of a job is usually a short period.</li>
+      <li>A separate work-in-progress ledger is maintained for each job.</li>
+      <li>Profit or loss is determined for each job independently.</li>
+    </ol></div>
+    <div class="sub-title">Advantages of Job Costing</div>
+    <div class="answer"><ol>
+      <li>Helps in controlling future cost by studying past costs of similar jobs.</li>
+      <li>Helps to ascertain cost and profit of each job accurately.</li>
+      <li>Helps in future production planning and scheduling.</li>
+      <li>Helps to distinguish profitable jobs from unprofitable ones.</li>
+      <li>Helps to identify defective work and fix responsibility.</li>
+      <li>Selling prices of special orders can be easily fixed based on actual cost.</li>
+    </ol></div>
+    <div class="sub-title">Disadvantages of Job Costing</div>
+    <div class="answer"><ol>
+      <li>Involves heavy clerical work — a separate cost sheet for every job.</li>
+      <li>More expensive to operate than other costing methods.</li>
+      <li>Does not facilitate cost control as effectively as process costing.</li>
+      <li>Difficult to apply standard costing to each unique job.</li>
+      <li>It is historical in nature — costs are known only after the job is complete.</li>
+    </ol></div>
+    <div class="sub-title">Batch Costing</div>
+    <div class="answer">
+      <p>Batch costing is a special type of job costing in which cost is ascertained for a group (batch) of identical products produced together. The cost of each batch is divided by the number of units to arrive at the cost per unit. Suitable for pharmaceutical, garment, toy and electronic component manufacturing.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CONTRACT COSTING ===================== -->
+<div id="contract" class="section-page">
+  <div class="page-title">Contract Costing</div>
+  <div class="page-sub">Module 4 · Full Essay + Key Terms + Profit Treatment</div>
+  <div class="card">
+    <div class="section-title">Q. Explain Contract Costing — features and key terms. Describe the treatment of profit on incomplete contracts. <span class="badge b-red">High Priority</span></div>
+    <div class="def-box"><strong>Contract Costing:</strong> A form of specific order costing in which costs are attributed to individual contracts. It is mainly used in construction type industries such as buildings, roads, bridges and dams.</div>
+    <div class="sub-title">Features of Contract Costing</div>
+    <div class="answer"><ol>
+      <li>Contracts are generally of large size and involve huge capital outlay.</li>
+      <li>Each contract itself is treated as a cost unit.</li>
+      <li>A separate account is maintained for each contract.</li>
+      <li>Contracts are normally carried out for a long period (more than one year).</li>
+      <li>Work is executed at the site of the contract, not at the factory premises.</li>
+      <li>Common indirect expenses are apportioned over different contracts on some equitable basis.</li>
+    </ol></div>
+    <div class="sub-title">Important Key Terms (Each a 2-Mark Question)</div>
+    <div class="def-box"><strong>Work Certified:</strong> The sales value of work completed and certified by the architect or engineer appointed by the contractee.</div>
+    <div class="def-box"><strong>Work Uncertified:</strong> Work which has been carried out by the contractor but has not yet been certified by the architect at the year end. Shown as an asset (WIP) in the balance sheet.</div>
+    <div class="def-box"><strong>Notional Profit:</strong> The profit arising on an incomplete contract at the end of the accounting period. It is the excess of work certified over cost of work certified.</div>
+    <div class="def-box"><strong>Retention Money:</strong> The unpaid balance of work certified; the amount withheld by the contractee as security against defective work. Retention Money = Work Certified − Cash Received.</div>
+    <div class="def-box"><strong>Cost Plus Contract:</strong> A contract where the contractor is paid for all allowed expenses plus an additional amount as profit margin.</div>
+    <div class="def-box"><strong>Escalation Clause:</strong> A provision in the contract that allows automatic increase in contract price if the prices of materials, labour etc. rise beyond a certain percentage.</div>
+    <div class="def-box"><strong>De-escalation Clause:</strong> A clause that reduces the contract price if prices fall below a certain level.</div>
+    <div class="def-box"><strong>Sub-contract:</strong> When the contractor engages another contractor to execute a portion of the original work.</div>
+    <div class="sub-title">Treatment of Profit on Incomplete Contracts <span class="badge b-red">Very Important</span></div>
+    <div class="answer">
+      <p>When a contract is not yet complete at the end of the accounting year, the profit to be recognised is calculated as follows based on the degree of completion:</p>
+      <ol>
+        <li><strong>If contract is less than ¼ (25%) complete:</strong><br>No profit is recognised. The entire notional profit is transferred to Work-in-Progress Reserve.</li>
+        <li><strong>If contract is more than ¼ but less than ½ (25%–50%) complete:</strong><br>1/3 of Notional Profit × (Cash Received ÷ Work Certified) is credited to Profit &amp; Loss Account.</li>
+        <li><strong>If contract is ½ (50%) or more complete:</strong><br>2/3 of Notional Profit × (Cash Received ÷ Work Certified) is credited to Profit &amp; Loss Account.</li>
+      </ol>
+    </div>
+    <div class="sub-title">Difference between Job Costing and Contract Costing</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Job Costing</th><th>Contract Costing</th></tr>
+      <tr><td>Cost Unit</td><td>Each job is a cost unit</td><td>Each contract is a cost unit</td></tr>
+      <tr><td>Place of work</td><td>Executed in factory premises</td><td>Executed at the site of contract</td></tr>
+      <tr><td>Indirect cost</td><td>Higher indirect costs</td><td>Lower indirect costs</td></tr>
+      <tr><td>Time</td><td>Completed in short period</td><td>Takes long period to complete</td></tr>
+      <tr><td>Influence</td><td>Influenced by general policy of organisation</td><td>Influenced by specific clauses of the contract</td></tr>
+      <tr><td>Capital</td><td>Requires less capital</td><td>Requires large capital outlay</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===================== PROCESS COSTING ===================== -->
+<div id="process" class="section-page">
+  <div class="page-title">Process Costing</div>
+  <div class="page-sub">Module 4 · Full Essay + Losses &amp; Gains</div>
+  <div class="card">
+    <div class="section-title">Q. Define Process Costing. Explain its features, advantages and disadvantages. Distinguish it from Job Costing. <span class="badge b-red">Most Repeated · 10 Marks</span></div>
+    <div class="def-box"><strong>Process Costing:</strong> A method of costing used to ascertain the cost of production at each stage (process) of manufacturing. It is used where goods are manufactured continuously through one or more processes. The finished output of one process becomes the raw material of the next.</div>
+    <div class="sub-title">Features / Characteristics</div>
+    <div class="answer"><ol>
+      <li>Production is <strong>continuous</strong> without interruption.</li>
+      <li>Products are <strong>standardised and homogeneous</strong> — all units are identical.</li>
+      <li>Products pass through <strong>two or more processes</strong> sequentially.</li>
+      <li>Products cannot be distinguished from each other at the processing stage.</li>
+      <li>The finished output of one process becomes the raw material of the next process.</li>
+      <li>Costs are collected for each process separately for a given period.</li>
+      <li>A separate Process Account is maintained for each process.</li>
+    </ol></div>
+    <div class="sub-title">Advantages</div>
+    <div class="answer"><ol>
+      <li>Easy to compute the average cost per unit.</li>
+      <li>Simple to operate compared to job costing.</li>
+      <li>Less expensive — fewer clerical records needed.</li>
+      <li>Process costs can be ascertained at short intervals.</li>
+      <li>Enables effective cost control at each stage of production.</li>
+    </ol></div>
+    <div class="sub-title">Disadvantages</div>
+    <div class="answer"><ol>
+      <li>Process costs are only historical — known after production is complete.</li>
+      <li>Difficult to value process losses, waste and scrap accurately.</li>
+      <li>Difficult to value work-in-progress at year end.</li>
+      <li>Cost figures are only average costs — not accurate for individual units.</li>
+    </ol></div>
+    <div class="sub-title">Difference between Process Costing and Job Costing</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Process Costing</th><th>Job Costing</th></tr>
+      <tr><td>Nature of production</td><td>Continuous, mass production</td><td>As per customer order</td></tr>
+      <tr><td>Purpose</td><td>Production for stock</td><td>Production not for stock</td></tr>
+      <tr><td>WIP</td><td>Work-in-progress always exists</td><td>May or may not exist</td></tr>
+      <tr><td>Units</td><td>All units are homogeneous</td><td>Each job is different</td></tr>
+      <tr><td>Cost transfer</td><td>Regular transfer from one process to next</td><td>No such transfer</td></tr>
+      <tr><td>Identity</td><td>Products lose individual identity</td><td>Each job is separate and independent</td></tr>
+      <tr><td>Industries</td><td>Chemicals, textiles, paper</td><td>Printing, furniture, engineering</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <div class="section-title">Normal Loss, Abnormal Loss &amp; Abnormal Gain <span class="badge b-amber">Important · 5 Marks</span></div>
+    <div class="def-box"><strong>Normal Process Loss:</strong> The loss which is unavoidable due to the inherent nature of the production process. It is anticipated and estimated in advance. It is a non-insurable loss.</div>
+    <div class="def-box"><strong>Abnormal Process Loss:</strong> Loss caused by unexpected or abnormal conditions such as plant breakdown, sub-standard material, carelessness or accident. It is avoidable, accidental and insurable.</div>
+    <div class="def-box"><strong>Abnormal Gain (Abnormal Effectiveness):</strong> The excess of actual production over normal (expected) output. It arises when actual loss is less than normal loss. Valued at cost per unit.</div>
+    <div class="sub-title">Difference between Normal Loss and Abnormal Loss</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Normal Loss</th><th>Abnormal Loss</th></tr>
+      <tr><td>Avoidability</td><td>Unavoidable</td><td>Avoidable</td></tr>
+      <tr><td>Nature</td><td>Recurring — occurs regularly</td><td>Accidental — occurs unexpectedly</td></tr>
+      <tr><td>Estimation</td><td>Can be estimated in advance</td><td>Cannot be estimated in advance</td></tr>
+      <tr><td>Insurability</td><td>Non-insurable loss</td><td>Insurable loss</td></tr>
+      <tr><td>Effect on cost</td><td>Cost per unit is inflated</td><td>Cost per unit is not affected</td></tr>
+      <tr><td>Treatment</td><td>Borne by good output</td><td>Debited to Abnormal Loss Account; charged to P&amp;L</td></tr>
+    </table></div>
+    <div class="sub-title">Accounting Treatment</div>
+    <div class="answer">
+      <p><strong>Normal Loss:</strong> Credited to Process Account at scrap value. The cost of normal loss is borne by the good output — cost per unit is calculated after deducting scrap value of normal loss from total cost.</p>
+      <p><strong>Abnormal Loss:</strong> A separate <em>Abnormal Loss Account</em> is opened. Valued at the same cost per unit as good output. Scrap value realised is credited to the account, and the balance is transferred to Profit &amp; Loss Account (debit = loss).</p>
+      <p><strong>Abnormal Gain:</strong> A separate <em>Abnormal Gain Account</em> is opened. Since normal loss did not occur in full, the scrap value of the unrealised normal loss is debited to the Abnormal Gain Account, and the balance is credited to Profit &amp; Loss Account (credit = gain).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICE COSTING ===================== -->
+<div id="service" class="section-page">
+  <div class="page-title">Service / Operating Costing</div>
+  <div class="page-sub">Module 4</div>
+  <div class="card">
+    <div class="section-title">Q. Explain Service Costing — meaning, features and objectives.</div>
+    <div class="def-box"><strong>Operating / Service Costing:</strong> A method of costing designed to ascertain the cost of operating or rendering a service. It is used where services are rendered rather than goods produced. Also called service costing.</div>
+    <div class="sub-title">Features of Service Costing</div>
+    <div class="answer"><ol>
+      <li>Used in service-rendering organisations (not manufacturing).</li>
+      <li>Similar to unit costing — cost per unit of service is ascertained.</li>
+      <li>Uniform services are rendered to all customers.</li>
+      <li>The proportion of fixed cost is generally higher.</li>
+      <li>Distinction between fixed and variable cost is very important.</li>
+      <li>Cost units are unique — passenger-km, patient-day, tonne-km.</li>
+    </ol></div>
+    <div class="sub-title">Objectives of Service Costing</div>
+    <div class="answer"><ol>
+      <li>To ascertain the cost of providing services per unit.</li>
+      <li>To provide cost information to management for decision making.</li>
+      <li>To control cost and eliminate waste in service operations.</li>
+      <li>To help in determining the charges or tariffs to be levied.</li>
+      <li>To measure efficiency of the service department.</li>
+    </ol></div>
+    <div class="sub-title">Applications</div>
+    <div class="answer"><p>Transport undertakings (bus, truck), Hospitals (cost per patient-day), Hotels (cost per room-night), Power companies (cost per unit of electricity), Canteens (cost per meal).</p></div>
+    <div class="sub-title">Transport Costing — Objectives</div>
+    <div class="answer"><ol>
+      <li>To compute operating cost of running vehicles.</li>
+      <li>To control cost and avoid all kinds of wastage.</li>
+      <li>To ensure proper utilization of vehicles.</li>
+      <li>To determine the freight rate or fare to be charged.</li>
+    </ol></div>
+  </div>
+</div>
+
+<!-- ===================== BUDGET ===================== -->
+<div id="budget" class="section-page">
+  <div class="page-title">Budgets &amp; Budgetary Control</div>
+  <div class="page-sub">Module 5 · Complete Essay Answers</div>
+  <div class="card">
+    <div class="section-title">Q. Define Budget, Budgeting and Budgetary Control. Explain objectives, steps, advantages and disadvantages. <span class="badge b-red">Most Expected · 10 Marks</span></div>
+    <div class="sub-title">Three Core Definitions (Write all three before starting the essay)</div>
+    <div class="def-box"><strong>Budget:</strong> A financial plan expressed in terms of money for a definite future period, prepared and approved prior to the budget period, to attain a given objective.</div>
+    <div class="def-box"><strong>Budgeting:</strong> The process of preparation, implementation and operation of budgets. It involves setting objectives, translating plans into monetary terms, and monitoring results.</div>
+    <div class="def-box"><strong>Budgetary Control:</strong> A system of using budgets as a means of planning and controlling all aspects of producing or selling commodities and services. It involves continuous comparison of actual results with budgets.</div>
+    <div class="sub-title">Objectives of Budgetary Control</div>
+    <div class="answer"><ol>
+      <li>To <strong>control activities</strong> and expenditure within set limits.</li>
+      <li>To <strong>evaluate performance</strong> of managers and departments.</li>
+      <li>To <strong>motivate managers</strong> by setting clear targets.</li>
+      <li>To <strong>eliminate waste</strong> in operations.</li>
+      <li>To <strong>aid the planning</strong> of annual operations.</li>
+      <li>To <strong>coordinate activities</strong> of various departments of the organisation.</li>
+      <li>To <strong>communicate plans</strong> clearly to responsibility centre managers.</li>
+    </ol></div>
+    <div class="sub-title">Steps in Budgeting and Budgetary Control</div>
+    <div class="answer"><ol>
+      <li>Setting up of organisational goals and objectives.</li>
+      <li>Formulating plans for achieving those goals.</li>
+      <li>Translating plans into monetary budgets.</li>
+      <li>Relating responsibility of executives to requirements of policy.</li>
+      <li>Recording and reporting actual performance.</li>
+      <li>Continuous comparison of actual costs with budgeted costs.</li>
+      <li>Finding out deviations (variances).</li>
+      <li>Focusing management attention on significant deviations.</li>
+      <li>Finding out the reasons for deviations.</li>
+      <li>Presentation of information to management.</li>
+      <li>Taking corrective action to bring operations on track.</li>
+      <li>Revision of budgets where necessary.</li>
+    </ol></div>
+    <div class="sub-title">Advantages / Importance of Budgetary Control</div>
+    <div class="answer"><ol>
+      <li><strong>Tool of planning:</strong> Compels management to look ahead and plan systematically.</li>
+      <li><strong>Promotes profitability:</strong> Helps eliminate waste and maximise profit.</li>
+      <li><strong>Evaluate managerial performance:</strong> Provides a yardstick for evaluating managers.</li>
+      <li><strong>Optimum utilisation of resources:</strong> Ensures resources are allocated efficiently.</li>
+      <li><strong>Coordination:</strong> Helps coordinate the activities of different departments.</li>
+      <li><strong>Tool of control:</strong> Actual results are compared against budget for control.</li>
+      <li><strong>Motivates executives:</strong> Participation in budgeting motivates managers.</li>
+      <li><strong>Facilitates delegation:</strong> Budget figures can be delegated as targets to subordinates.</li>
+      <li><strong>Improves communication:</strong> Budgets communicate management's plans to all levels.</li>
+      <li><strong>Management by exception:</strong> Attention is focused only on significant deviations.</li>
+    </ol></div>
+    <div class="sub-title">Disadvantages / Limitations of Budgetary Control</div>
+    <div class="answer"><ol>
+      <li>Based on estimates — accuracy depends on quality of forecasting.</li>
+      <li>Based on forecasts which may prove wrong in changing conditions.</li>
+      <li><strong>Rigidity:</strong> Budgets may become rigid and prevent necessary flexibility.</li>
+      <li><strong>Expensive:</strong> Preparation and operation of budgets involves high cost.</li>
+      <li><strong>Time consuming:</strong> Requires significant management time to prepare.</li>
+      <li>It is only a tool of management — not a substitute for management.</li>
+      <li><strong>Employee resistance:</strong> Workers may resist budget targets as imposed from above.</li>
+      <li>Success depends on the support and enthusiasm of top management.</li>
+    </ol></div>
+  </div>
+  <div class="card">
+    <div class="section-title">Classification of Budgets <span class="badge b-amber">5 Mark Topic</span></div>
+    <div class="sub-title">A. By Time</div>
+    <div class="answer"><ul>
+      <li><strong>Long-term Budget:</strong> Prepared for a period of 5 to 10 years. Relates to capital expenditure and long-range planning.</li>
+      <li><strong>Short-term Budget:</strong> Prepared for a period of 1 to 2 years. Covers functional operations.</li>
+      <li><strong>Current Budget:</strong> Budget covering a period of about one month. Adjusted to current conditions.</li>
+    </ul></div>
+    <div class="sub-title">B. By Flexibility</div>
+    <div class="answer"><ul>
+      <li><strong>Fixed Budget:</strong> A budget prepared for a specific (single) level of activity. Does not change with changes in output. Also called a static budget.</li>
+      <li><strong>Flexible Budget:</strong> A budget prepared for different levels of activity. It adjusts according to actual output levels. Also called a dynamic budget.</li>
+    </ul></div>
+    <div class="sub-title">C. By Function</div>
+    <div class="answer"><ul>
+      <li><strong>Functional Budget:</strong> Budgets prepared by heads of functional departments — Sales Budget, Production Budget, Material Budget, Purchase Budget, Cash Budget, Labour Budget.</li>
+      <li><strong>Master Budget:</strong> The summary of all functional budgets. It consolidates sales, production, purchases, finance and labour into one comprehensive budget document.</li>
+    </ul></div>
+
+    <div class="sub-title">Difference: Fixed Budget vs Flexible Budget</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Fixed Budget</th><th>Flexible Budget</th></tr>
+      <tr><td>Assumption</td><td>Business conditions do not change</td><td>Business conditions change</td></tr>
+      <tr><td>Activity level</td><td>Prepared for a single level of activity</td><td>Prepared for a range of activity levels</td></tr>
+      <tr><td>Cost classification</td><td>Costs NOT classified by variability</td><td>Costs ARE classified as fixed, variable, semi-variable</td></tr>
+      <tr><td>Comparison</td><td>Comparison with actual not meaningful</td><td>Meaningful comparison at actual output level</td></tr>
+      <tr><td>Usefulness</td><td>Not useful for cost control</td><td>Very useful for cost control and pricing decisions</td></tr>
+      <tr><td>Nature</td><td>Static</td><td>Dynamic</td></tr>
+    </table></div>
+
+    <div class="sub-title">Zero Based Budgeting (ZBB) <span class="badge b-blue">5 Mark Topic</span></div>
+    <div class="def-box"><strong>ZBB:</strong> A budgeting approach where every activity must be re-justified from scratch (zero base) for each budget period. Unlike traditional budgeting, it does not start from the previous year's figures. Particularly useful for service departments and government organisations.</div>
+    <div class="sub-title">Advantages of ZBB</div>
+    <div class="answer"><ol>
+      <li>Starts from zero — eliminates inefficient legacy spending.</li>
+      <li>Useful for service departments and government where outputs are not easily measurable.</li>
+      <li>Ensures active participation of all levels of managers.</li>
+      <li>Helps management in making optimum allocation of scarce resources.</li>
+      <li>Promotes high level of motivation among unit managers.</li>
+    </ol></div>
+    <div class="sub-title">Difference: Traditional Budgeting vs ZBB</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Traditional Budgeting</th><th>Zero Based Budgeting</th></tr>
+      <tr><td>Starting point</td><td>Previous year's budget as base</td><td>Starts from zero (scratch)</td></tr>
+      <tr><td>Focus</td><td>Focus on money amounts</td><td>Focus on goals and objectives</td></tr>
+      <tr><td>Frequency</td><td>Prepared annually</td><td>Prepared once in every five years</td></tr>
+      <tr><td>Expenditure level</td><td>Produces a single level of expenditure</td><td>Produces alternative levels of expenditure</td></tr>
+      <tr><td>Resource allocation</td><td>Not based on cost-benefit analysis</td><td>Based on rigorous cost-benefit analysis</td></tr>
+      <tr><td>Justification</td><td>Incremental changes only</td><td>Every rupee must be justified from scratch</td></tr>
+    </table></div>
+
+    <div class="sub-title">Difference: Budget vs Forecast</div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Budget</th><th>Forecast</th></tr>
+      <tr><td>Preparation</td><td>Prepared by management for planning</td><td>Estimates future trends from historical data</td></tr>
+      <tr><td>Time horizon</td><td>Usually done for short term</td><td>Usually done for long term</td></tr>
+      <tr><td>Nature</td><td>Static statement — a commitment</td><td>Flexible — may be revised frequently</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===================== STANDARD COSTING ===================== -->
+<div id="standard" class="section-page">
+  <div class="page-title">Standard Costing</div>
+  <div class="page-sub">Module 5 · Full Essay</div>
+  <div class="card">
+    <div class="section-title">Q. Define Standard Costing. Explain its objectives, advantages and limitations. Distinguish it from Budgetary Control. <span class="badge b-red">High Priority · 10 Marks</span></div>
+    <div class="def-box"><strong>Standard Cost:</strong> A predetermined cost established for evaluating actual performance. It is the expected cost of producing one unit under defined conditions of efficiency.</div>
+    <div class="def-box"><strong>Standard Costing:</strong> A technique which uses predetermined standard costs and revenues for the purpose of planning and controlling operations through variance analysis.</div>
+    <div class="sub-title">Objectives of Standard Costing</div>
+    <div class="answer"><ol>
+      <li>Performance measurement — to compare actual with standard.</li>
+      <li>Cost control — to identify and correct deviations promptly.</li>
+      <li>Stock valuation — provides a consistent method of valuing inventory.</li>
+      <li>Establishing selling prices on a scientific basis.</li>
+      <li>Profit planning — to set targets and forecast profits.</li>
+      <li>Decision making — aids in make-or-buy, pricing and other decisions.</li>
+    </ol></div>
+    <div class="sub-title">Advantages of Standard Costing</div>
+    <div class="answer"><ol>
+      <li><strong>Cost control:</strong> Variances highlight areas needing management attention.</li>
+      <li>Aid to management in planning and decision making.</li>
+      <li>Quick reporting of cost data to management.</li>
+      <li><strong>Management by exception:</strong> Only significant variances need investigation.</li>
+      <li>Better utilisation of available resources.</li>
+      <li>Facilitates delegation of authority with clear targets.</li>
+      <li>Provides a basis for inventory valuation.</li>
+      <li>Promotes coordination between departments.</li>
+      <li>Economy in operations through efficient use of resources.</li>
+    </ol></div>
+    <div class="sub-title">Limitations / Disadvantages</div>
+    <div class="answer"><ol>
+      <li>Difficult to establish accurate cost standards in practice.</li>
+      <li>Very costly to install and maintain — not suitable for small industries.</li>
+      <li>Revision of standards is time-consuming and costly.</li>
+      <li>Not suitable for job order industries where every job is different.</li>
+      <li>Not suitable for non-standard or highly customised products.</li>
+      <li>Will fail if management does not take genuine interest in the system.</li>
+    </ol></div>
+    <div class="sub-title">Types of Standards</div>
+    <div class="answer"><ul>
+      <li><strong>Basic Standard:</strong> Established for a base year and remains unchanged for a long period. Useful for trend analysis.</li>
+      <li><strong>Current Standard:</strong> Established for use over a short period reflecting current conditions.</li>
+      <li><strong>Expected / Ideal Standard:</strong> The standard anticipated for a future specified budget period. Represents perfect efficiency.</li>
+      <li><strong>Normal Standard:</strong> The average standard expected to be achieved over a trade cycle period (5-10 years).</li>
+      <li><strong>Attainable Standard:</strong> A realistic performance target that can be achieved given available resources, skills and circumstances. Most commonly used in practice.</li>
+    </ul></div>
+    <div class="sub-title">Difference: Standard Costing vs Budgetary Control <span class="badge b-red">Very Important Table</span></div>
+    <div class="table-wrap"><table>
+      <tr><th>Basis</th><th>Budgetary Control</th><th>Standard Costing</th></tr>
+      <tr><td>Basis of establishment</td><td>Based on past performance and forecasts</td><td>Based on technical/engineering estimates</td></tr>
+      <tr><td>What it fixes</td><td>Fixes minimum expenditure limits</td><td>Fixes targets for efficiency</td></tr>
+      <tr><td>Standardisation</td><td>Does not require standardisation of product</td><td>Requires standardisation of product</td></tr>
+      <tr><td>Expression</td><td>Expressed in totals (total budget)</td><td>Expressed per unit of production</td></tr>
+      <tr><td>Applicability</td><td>Applicable to all types of organisations</td><td>Applicable mainly to manufacturing organisations</td></tr>
+      <tr><td>Scope</td><td>Considers both income and expenditure</td><td>Considers only expenditure (costs)</td></tr>
+      <tr><td>Nature</td><td>Projection of financial accounts</td><td>Projection of cost accounts</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===================== VARIANCE ===================== -->
+<div id="variance" class="section-page">
+  <div class="page-title">Variance Analysis</div>
+  <div class="page-sub">Module 5 · Formulas + Theory</div>
+  <div class="card">
+    <div class="section-title">What is Variance?</div>
+    <div class="def-box"><strong>Variance:</strong> The difference between standard cost and the comparable actual cost incurred during a period. A <strong>Favourable (F)</strong> variance means actual cost is less than standard (good). An <strong>Adverse/Unfavourable (A)</strong> variance means actual cost is more than standard (bad).</div>
+    <div class="section-title" style="margin-top:16px">Types of Variances</div>
+    <div class="def-box"><strong>Material Cost Variance (MCV):</strong> The difference between the standard cost of material for actual output and the actual cost of material used.</div>
+    <div class="def-box"><strong>Labour Cost Variance (LCV) / Wage Variance:</strong> The difference between the standard cost of labour for actual output and the actual cost of labour incurred.</div>
+    <div class="def-box"><strong>Overhead Variance:</strong> The difference between the standard overhead absorbed for actual output and the actual overhead incurred.</div>
+    <div class="sub-title">Managerial Uses of Variance Analysis</div>
+    <div class="answer"><ol>
+      <li>Facilitates <strong>management by exception</strong> — only significant variances are investigated.</li>
+      <li>Helps in comparing performance of different departments.</li>
+      <li>Helps in future planning by identifying problem areas.</li>
+      <li>Helps in formulating policies for cost reduction.</li>
+      <li>Helps in developing team spirit among managerial personnel.</li>
+      <li>Identifies the cause for each variance enabling corrective action.</li>
+    </ol></div>
+    <div class="sub-title">Steps in Standard Costing</div>
+    <div class="answer"><ol>
+      <li>Establishment of cost centres.</li>
+      <li>Classification and codification of accounts.</li>
+      <li>Establishment of standards for material, labour and overhead.</li>
+      <li>Ascertainment of actual costs incurred.</li>
+      <li>Comparison of standard costs and actual costs.</li>
+      <li>Analysis of variances and their causes.</li>
+      <li>Reporting of variances to management for action.</li>
+    </ol></div>
+  </div>
+</div>
+
+<!-- ===================== DEFINITIONS ===================== -->
+<div id="definitions" class="section-page">
+  <div class="page-title">2-Mark Definitions</div>
+  <div class="page-sub">All important definitions for short answer questions</div>
+  <div class="card">
+    <div style="columns:1;gap:16px">
+      <div class="def-box"><strong>Budget:</strong> A financial plan expressed in terms of money for a definite future period, prepared prior to the period it covers.</div>
+      <div class="def-box"><strong>Budgeting:</strong> The process of preparation, implementation and operation of budgets.</div>
+      <div class="def-box"><strong>Budgetary Control:</strong> A system of using budgets for planning and controlling cost.</div>
+      <div class="def-box"><strong>Standard Cost:</strong> A predetermined cost established as the expected cost of producing one unit under defined efficiency conditions.</div>
+      <div class="def-box"><strong>Variance:</strong> The difference between standard cost and comparable actual cost incurred during a period.</div>
+      <div class="def-box"><strong>Notional Profit:</strong> The estimated profit on an incomplete contract at the end of the accounting period.</div>
+      <div class="def-box"><strong>Work Certified:</strong> The sales value of work completed as certified by the architect or engineer appointed by the contractee.</div>
+      <div class="def-box"><strong>Work Uncertified:</strong> Work carried out by the contractor but not yet certified by the architect at the year end.</div>
+      <div class="def-box"><strong>Retention Money:</strong> The amount withheld by the contractee from the certified work value as security = Work Certified − Cash Received.</div>
+      <div class="def-box"><strong>Normal Process Loss:</strong> Unavoidable loss inherent in the nature of the production process; can be estimated in advance.</div>
+      <div class="def-box"><strong>Abnormal Process Loss:</strong> Loss due to unexpected conditions like accident or breakdown; avoidable and insurable.</div>
+      <div class="def-box"><strong>Abnormal Gain:</strong> Excess of actual production over normal (expected) output; valued at cost per unit and credited to P&amp;L.</div>
+      <div class="def-box"><strong>Job Costing:</strong> A method of ascertaining costs of an individual job, work order or project separately. Each job is a unique cost unit.</div>
+      <div class="def-box"><strong>Batch Costing:</strong> A type of job costing where cost is ascertained for a group of identical units produced together in a batch.</div>
+      <div class="def-box"><strong>Contract Costing:</strong> A form of specific order costing used in construction industries where costs are attributed to individual contracts.</div>
+      <div class="def-box"><strong>Process Costing:</strong> A method of costing used to ascertain the cost of production at each stage of continuous manufacturing.</div>
+      <div class="def-box"><strong>Operating / Service Costing:</strong> A method of costing designed to ascertain the cost of operating or rendering a service.</div>
+      <div class="def-box"><strong>Zero Based Budgeting (ZBB):</strong> A budgeting approach where every expenditure must be justified from scratch for each budget period, starting from zero.</div>
+      <div class="def-box"><strong>Cost Centre:</strong> The smallest organisational sub-unit for which separate cost collection is attempted.</div>
+      <div class="def-box"><strong>Profit Centre:</strong> A business unit or segment that generates both revenues and incurs costs, with a profit target.</div>
+      <div class="def-box"><strong>Sunk Cost:</strong> A cost incurred in the past that is not recoverable and therefore not relevant for future decision making.</div>
+      <div class="def-box"><strong>Opportunity Cost:</strong> The value of the benefit foregone or sacrificed when choosing one alternative course of action over another.</div>
+      <div class="def-box"><strong>Budget Manual:</strong> A written document which guides executives in preparing various budgets — it specifies responsibilities, procedures and timing.</div>
+      <div class="def-box"><strong>Budget Key Factor (Limiting Factor):</strong> The factor in the activities of an undertaking which at a particular time limits the volume of output. Also called principal budget factor.</div>
+      <div class="def-box"><strong>Escalation Clause:</strong> A provision in a contract allowing an automatic increase in price if the cost of materials, labour etc. rise beyond a specified percentage.</div>
+      <div class="def-box"><strong>Cost Plus Contract:</strong> A contract where the contractor is paid for all allowed expenses plus an additional agreed profit margin.</div>
+      <div class="def-box"><strong>Overhead:</strong> The aggregate of indirect material cost, indirect labour cost and all other indirect expenses incurred in production.</div>
+      <div class="def-box"><strong>Master Budget:</strong> The summary of all functional budgets — consolidates sales, production, purchases, finance and labour budgets.</div>
+      <div class="def-box"><strong>Angle of Incidence:</strong> The angle formed between the sales line and the total cost line after the break-even point in a break-even chart. Larger angle = higher profitability.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FORMULAS ===================== -->
+<div id="formulas" class="section-page">
+  <div class="page-title">Formula Sheet</div>
+  <div class="page-sub">Last-minute quick reference — write these from memory before your exam</div>
+  <div class="card">
+    <div class="section-title">Process Costing Formulas</div>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="f-label">Normal Loss (units)</div><div class="f-eq">Normal Loss = Input × Normal Loss %</div></div>
+      <div class="formula-card"><div class="f-label">Cost per Unit</div><div class="f-eq">= (Total Cost − Scrap Value of Normal Loss) ÷ (Input − Normal Loss)</div></div>
+      <div class="formula-card"><div class="f-label">Abnormal Loss (units)</div><div class="f-eq">= Actual Loss − Normal Loss<br>(when actual loss > normal loss)</div></div>
+      <div class="formula-card"><div class="f-label">Abnormal Gain (units)</div><div class="f-eq">= Normal Output − Actual Output<br>(when actual output > normal output)</div></div>
+      <div class="formula-card"><div class="f-label">Abnormal Loss Value</div><div class="f-eq">= Abnormal Loss Units × Cost per Unit</div></div>
+      <div class="formula-card"><div class="f-label">Abnormal Gain Value</div><div class="f-eq">= Abnormal Gain Units × Cost per Unit</div></div>
+    </div>
+    <div class="section-title" style="margin-top:20px">Contract Costing Formulas</div>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="f-label">Notional Profit</div><div class="f-eq">= Work Certified − Cost of Work Certified</div></div>
+      <div class="formula-card"><div class="f-label">Retention Money</div><div class="f-eq">= Work Certified − Cash Received</div></div>
+      <div class="formula-card"><div class="f-label">Profit to P&amp;L (≥50% complete)</div><div class="f-eq">= 2/3 × Notional Profit × (Cash Received ÷ Work Certified)</div></div>
+      <div class="formula-card"><div class="f-label">Profit to P&amp;L (25–50% complete)</div><div class="f-eq">= 1/3 × Notional Profit × (Cash Received ÷ Work Certified)</div></div>
+      <div class="formula-card"><div class="f-label">% Completion</div><div class="f-eq">= (Work Certified ÷ Contract Price) × 100</div></div>
+      <div class="formula-card"><div class="f-label">Less than 25% complete</div><div class="f-eq">No profit credited to P&amp;L. Full notional profit = Reserve (WIP)</div></div>
+    </div>
+    <div class="section-title" style="margin-top:20px">Material Variance Formulas</div>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="f-label">Material Cost Variance (MCV)</div><div class="f-eq">= (SQ × SP) − (AQ × AP)<br>= MPV + MUV</div></div>
+      <div class="formula-card"><div class="f-label">Material Price Variance (MPV)</div><div class="f-eq">= AQ × (SP − AP)<br>+ve = Favourable, −ve = Adverse</div></div>
+      <div class="formula-card"><div class="f-label">Material Usage Variance (MUV)</div><div class="f-eq">= SP × (SQ − AQ)<br>+ve = Favourable, −ve = Adverse</div></div>
+      <div class="formula-card"><div class="f-label">Verification Check</div><div class="f-eq">MCV = MPV + MUV ✓</div></div>
+    </div>
+    <div class="section-title" style="margin-top:20px">Labour Variance Formulas</div>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="f-label">Labour Cost Variance (LCV)</div><div class="f-eq">= (SH × SR) − (AH × AR)<br>= LRV + LEV</div></div>
+      <div class="formula-card"><div class="f-label">Labour Rate Variance (LRV)</div><div class="f-eq">= AH × (SR − AR)<br>+ve = Favourable, −ve = Adverse</div></div>
+      <div class="formula-card"><div class="f-label">Labour Efficiency Variance (LEV)</div><div class="f-eq">= SR × (SH − AH)<br>+ve = Favourable, −ve = Adverse</div></div>
+      <div class="formula-card"><div class="f-label">Verification Check</div><div class="f-eq">LCV = LRV + LEV ✓</div></div>
+    </div>
+    <div class="section-title" style="margin-top:20px">Cost Sheet Formula</div>
+    <div class="formula-card" style="margin:8px 0"><div class="f-label">Full Cost Ladder</div><div class="f-eq">Prime Cost = DM + DL + DE<br>Works Cost = Prime Cost + Factory Overhead<br>Cost of Production = Works Cost + Admin Overhead<br>Cost of Sales = Cost of Production + S&amp;D Overhead<br>Selling Price = Cost of Sales + Profit</div></div>
+    <div class="section-title" style="margin-top:20px">Abbreviations Quick Reference</div>
+    <div class="table-wrap"><table>
+      <tr><th>Abbrev</th><th>Full Form</th><th>Abbrev</th><th>Full Form</th></tr>
+      <tr><td>SQ</td><td>Standard Quantity</td><td>AQ</td><td>Actual Quantity</td></tr>
+      <tr><td>SP</td><td>Standard Price</td><td>AP</td><td>Actual Price</td></tr>
+      <tr><td>SH</td><td>Standard Hours</td><td>AH</td><td>Actual Hours</td></tr>
+      <tr><td>SR</td><td>Standard Rate</td><td>AR</td><td>Actual Rate</td></tr>
+      <tr><td>MCV</td><td>Material Cost Variance</td><td>LCV</td><td>Labour Cost Variance</td></tr>
+      <tr><td>MPV</td><td>Material Price Variance</td><td>LRV</td><td>Labour Rate Variance</td></tr>
+      <tr><td>MUV</td><td>Material Usage Variance</td><td>LEV</td><td>Labour Efficiency Variance</td></tr>
+      <tr><td>F</td><td>Favourable</td><td>A</td><td>Adverse / Unfavourable</td></tr>
+      <tr><td>DM</td><td>Direct Material</td><td>DL</td><td>Direct Labour</td></tr>
+      <tr><td>DE</td><td>Direct Expenses</td><td>OH</td><td>Overhead</td></tr>
+      <tr><td>WIP</td><td>Work In Progress</td><td>P&amp;L</td><td>Profit &amp; Loss Account</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===================== PROBLEMS ===================== -->
+<div id="problems" class="section-page">
+  <div class="page-title">Solved Problems</div>
+  <div class="page-sub">Step-by-step solutions with full workings</div>
+
+  <!-- PROBLEM 1 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 1 · Process Costing — Abnormal Loss</span><span class="badge b-red" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Input: 1,000 units at ₹5 per unit = ₹5,000 | Direct Labour: ₹2,000 | Factory Overhead: ₹1,000<br>
+        Normal Loss: 20% of input | Scrap value of normal loss: ₹2 per unit<br>
+        Actual Output: 750 units<br>
+        Prepare Process Account and Abnormal Loss Account.
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Calculate Total Cost of the Process</strong><br>
+        Material: 1,000 × ₹5 = ₹5,000 | Labour: ₹2,000 | Overhead: ₹1,000<br>
+        <strong>Total Cost = ₹8,000</strong>
+      </div>
+      <div class="step"><span class="step-num">2</span> <strong>Calculate Normal Loss and its Scrap Value</strong><br>
+        Normal Loss = 20% × 1,000 = <strong>200 units</strong><br>
+        Scrap Value of Normal Loss = 200 × ₹2 = <strong>₹400</strong>
+      </div>
+      <div class="step"><span class="step-num">3</span> <strong>Calculate Cost per Unit</strong><br>
+        Net Cost = Total Cost − Scrap of Normal Loss = ₹8,000 − ₹400 = ₹7,600<br>
+        Normal Output = 1,000 − 200 = 800 units<br>
+        <span class="formula-pill">Cost per unit = ₹7,600 ÷ 800 = ₹9.50 per unit</span>
+      </div>
+      <div class="step"><span class="step-num">4</span> <strong>Calculate Abnormal Loss</strong><br>
+        Actual Output = 750 units; Normal Output = 800 units<br>
+        Actual Loss = 1,000 − 750 = 250 units; Normal Loss = 200 units<br>
+        <span class="formula-pill">Abnormal Loss = Actual Loss − Normal Loss = 250 − 200 = <strong>50 units</strong></span><br>
+        Value of Abnormal Loss = 50 × ₹9.50 = <strong>₹475</strong>
+      </div>
+      <div class="step"><span class="step-num">5</span> <strong>Process Account</strong>
+        <table class="ledger">
+          <thead><tr><th>Dr Side (Debit)</th><th>Units</th><th>₹</th><th>Cr Side (Credit)</th><th>Units</th><th>₹</th></tr></thead>
+          <tbody>
+            <tr class="dr-side"><td>Materials</td><td>1,000</td><td>5,000</td><td class="cr-side">Normal Loss A/c (scrap)</td><td>200</td><td>400</td></tr>
+            <tr class="dr-side"><td>Direct Labour</td><td>—</td><td>2,000</td><td class="cr-side">Abnormal Loss A/c</td><td>50</td><td>475</td></tr>
+            <tr class="dr-side"><td>Factory Overhead</td><td>—</td><td>1,000</td><td class="cr-side">Output (Next Process)</td><td>750</td><td>7,125</td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>1,000</strong></td><td><strong>8,000</strong></td><td><strong>Total</strong></td><td><strong>1,000</strong></td><td><strong>8,000</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="step"><span class="step-num">6</span> <strong>Abnormal Loss Account</strong>
+        <table class="ledger">
+          <thead><tr><th>Dr Side</th><th>Units</th><th>₹</th><th>Cr Side</th><th>Units</th><th>₹</th></tr></thead>
+          <tbody>
+            <tr class="dr-side"><td>Process A/c</td><td>50</td><td>475</td><td class="cr-side">Normal Loss A/c (scrap sale)</td><td>50</td><td>100</td></tr>
+            <tr><td></td><td></td><td></td><td class="cr-side">Profit &amp; Loss A/c (loss)</td><td>—</td><td>375</td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>50</strong></td><td><strong>475</strong></td><td><strong>Total</strong></td><td><strong>50</strong></td><td><strong>475</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="ans-highlight">✓ Process Account balances at 1,000 units and ₹8,000 on both sides.</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 2 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 2 · Process Costing — Abnormal Gain</span><span class="badge b-red" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data (Same as Problem 1 except)</strong>
+        Input: 1,000 units at ₹5 = ₹5,000 | Labour: ₹2,000 | Overhead: ₹1,000<br>
+        Normal Loss: 20% | Scrap value: ₹2 per unit<br>
+        <strong>Actual Output: 820 units</strong> (more than normal output of 800)<br>
+        Prepare Process Account and Abnormal Gain Account.
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Cost per unit is same</strong>: ₹9.50 per unit (calculated the same way as Problem 1)</div>
+      <div class="step"><span class="step-num">2</span> <strong>Calculate Abnormal Gain</strong><br>
+        Normal Output = 800 units; Actual Output = 820 units<br>
+        <span class="formula-pill">Abnormal Gain = Actual Output − Normal Output = 820 − 800 = <strong>20 units</strong></span><br>
+        Value of Abnormal Gain = 20 × ₹9.50 = <strong>₹190</strong>
+      </div>
+      <div class="step"><span class="step-num">3</span> <strong>Process Account</strong>
+        <table class="ledger">
+          <thead><tr><th>Dr Side</th><th>Units</th><th>₹</th><th>Cr Side</th><th>Units</th><th>₹</th></tr></thead>
+          <tbody>
+            <tr class="dr-side"><td>Materials</td><td>1,000</td><td>5,000</td><td class="cr-side">Normal Loss A/c (scrap)</td><td>200</td><td>400</td></tr>
+            <tr class="dr-side"><td>Labour</td><td>—</td><td>2,000</td><td class="cr-side">Output (Next Process)</td><td>820</td><td>7,790</td></tr>
+            <tr class="dr-side"><td>Overhead</td><td>—</td><td>1,000</td><td></td><td></td><td></td></tr>
+            <tr class="dr-side"><td>Abnormal Gain A/c</td><td>20</td><td>190</td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>1,020</strong></td><td><strong>8,190</strong></td><td><strong>Total</strong></td><td><strong>1,020</strong></td><td><strong>8,190</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="step"><span class="step-num">4</span> <strong>Abnormal Gain Account</strong>
+        <table class="ledger">
+          <thead><tr><th>Dr Side</th><th>Units</th><th>₹</th><th>Cr Side</th><th>Units</th><th>₹</th></tr></thead>
+          <tbody>
+            <tr class="dr-side"><td>Normal Loss A/c (scrap of 20 units not realised)</td><td>20</td><td>40</td><td class="cr-side">Process A/c</td><td>20</td><td>190</td></tr>
+            <tr class="dr-side"><td>Profit &amp; Loss A/c (gain)</td><td>—</td><td>150</td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>20</strong></td><td><strong>190</strong></td><td><strong>Total</strong></td><td><strong>20</strong></td><td><strong>190</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="ans-highlight">✓ Abnormal Gain of ₹150 is credited to Profit &amp; Loss Account (it is a gain to the business).</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 3 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 3 · Contract Costing — Profit Transfer</span><span class="badge b-red" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Contract Price: ₹5,00,000 | Materials issued to site: ₹1,20,000<br>
+        Labour paid: ₹80,000 | Overhead charged: ₹20,000 | Plant installed: ₹50,000<br>
+        Plant depreciation for the year: ₹5,000<br>
+        Work Certified: ₹3,00,000 | Cash Received: ₹2,70,000 | Work Uncertified: ₹10,000<br>
+        Prepare Contract Account and calculate profit to be transferred to P&amp;L.
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Calculate Degree of Completion</strong><br>
+        % Completion = (Work Certified ÷ Contract Price) × 100 = (3,00,000 ÷ 5,00,000) × 100 = <strong>60%</strong><br>
+        Since 60% &gt; 50%, apply the <strong>2/3 rule</strong>.
+      </div>
+      <div class="step"><span class="step-num">2</span> <strong>Contract Account</strong>
+        <table class="ledger">
+          <thead><tr><th>Dr Side</th><th>₹</th><th>Cr Side</th><th>₹</th></tr></thead>
+          <tbody>
+            <tr class="dr-side"><td>Materials issued to site</td><td>1,20,000</td><td class="cr-side">Work Certified (Contractee A/c)</td><td>3,00,000</td></tr>
+            <tr class="dr-side"><td>Labour paid</td><td>80,000</td><td class="cr-side">Work Uncertified (closing WIP)</td><td>10,000</td></tr>
+            <tr class="dr-side"><td>Overhead</td><td>20,000</td><td class="cr-side">Plant at site (net: 50,000−5,000)</td><td>45,000</td></tr>
+            <tr class="dr-side"><td>Plant depreciation</td><td>5,000</td><td></td><td></td></tr>
+            <tr class="dr-side"><td>Profit transferred to P&amp;L</td><td>51,000</td><td></td><td></td></tr>
+            <tr class="dr-side"><td>Reserve (WIP)</td><td>79,000</td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>3,55,000</strong></td><td><strong>Total</strong></td><td><strong>3,55,000</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="step"><span class="step-num">3</span> <strong>Calculate Notional Profit</strong><br>
+        Cost to date = Materials + Labour + Overhead + Depreciation = 1,20,000 + 80,000 + 20,000 + 5,000 = ₹2,25,000<br>
+        Cost of certified work = Cost to date − Work Uncertified = 2,25,000 − 10,000 = ₹2,15,000<br>
+        <span class="formula-pill">Notional Profit = Work Certified − Cost of Certified Work = 3,00,000 − 2,15,000 = <strong>₹85,000</strong></span>
+      </div>
+      <div class="step"><span class="step-num">4</span> <strong>Calculate Profit to Credit to P&amp;L</strong><br>
+        <span class="formula-pill">P&amp;L Credit = 2/3 × ₹85,000 × (₹2,70,000 ÷ ₹3,00,000)</span><br>
+        = 2/3 × 85,000 × 0.9<br>
+        = ₹56,667 × 0.9
+      </div>
+      <div class="ans-highlight">✓ Profit credited to P&amp;L = <strong>₹51,000</strong> | Reserve (WIP) = ₹85,000 − ₹51,000 = <strong>₹34,000</strong></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 4 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 4 · Material Variance Analysis</span><span class="badge b-red" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Standard: 5 kg of material per unit at ₹4 per kg<br>
+        Actual: Produced 100 units | Used 480 kg at ₹4.50 per kg<br>
+        Calculate: MCV, MPV, MUV
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Identify Standard and Actual Figures</strong><br>
+        Standard Quantity (SQ) for actual output = 100 × 5 = <strong>500 kg</strong><br>
+        Standard Price (SP) = ₹4 per kg<br>
+        Actual Quantity (AQ) = <strong>480 kg</strong><br>
+        Actual Price (AP) = ₹4.50 per kg
+      </div>
+      <div class="step"><span class="step-num">2</span> <strong>Material Cost Variance (MCV)</strong><br>
+        <span class="formula-pill">MCV = (SQ × SP) − (AQ × AP) = (500 × 4) − (480 × 4.50) = 2,000 − 2,160</span>
+        <div class="ans-highlight">MCV = ₹160 <span class="adv">(Adverse)</span> — Actual cost exceeded standard cost.</div>
+      </div>
+      <div class="step"><span class="step-num">3</span> <strong>Material Price Variance (MPV)</strong><br>
+        <span class="formula-pill">MPV = AQ × (SP − AP) = 480 × (4 − 4.50) = 480 × (−0.50)</span>
+        <div class="ans-highlight">MPV = ₹240 <span class="adv">(Adverse)</span> — Material was purchased at a higher price than standard.</div>
+      </div>
+      <div class="step"><span class="step-num">4</span> <strong>Material Usage Variance (MUV)</strong><br>
+        <span class="formula-pill">MUV = SP × (SQ − AQ) = 4 × (500 − 480) = 4 × 20</span>
+        <div class="ans-highlight">MUV = ₹80 <span class="fav">(Favourable)</span> — Less material was used than the standard quantity.</div>
+      </div>
+      <div class="step"><span class="step-num">5</span> <strong>Verification</strong><br>
+        <span class="formula-pill">MCV = MPV + MUV = ₹240 (A) + ₹80 (F) = ₹160 (A) ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 5 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 5 · Labour Variance Analysis</span><span class="badge b-red" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Standard: 10 hours per unit at ₹5 per hour<br>
+        Actual: Produced 50 units | 480 hours worked | Paid ₹5.50 per hour<br>
+        Calculate: LCV, LRV, LEV
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Identify Figures</strong><br>
+        Standard Hours (SH) for actual output = 50 × 10 = <strong>500 hours</strong><br>
+        Standard Rate (SR) = ₹5 | Actual Hours (AH) = <strong>480 hours</strong> | Actual Rate (AR) = ₹5.50
+      </div>
+      <div class="step"><span class="step-num">2</span> <strong>Labour Cost Variance (LCV)</strong><br>
+        <span class="formula-pill">LCV = (SH × SR) − (AH × AR) = (500 × 5) − (480 × 5.50) = 2,500 − 2,640</span>
+        <div class="ans-highlight">LCV = ₹140 <span class="adv">(Adverse)</span></div>
+      </div>
+      <div class="step"><span class="step-num">3</span> <strong>Labour Rate Variance (LRV)</strong><br>
+        <span class="formula-pill">LRV = AH × (SR − AR) = 480 × (5 − 5.50) = 480 × (−0.50)</span>
+        <div class="ans-highlight">LRV = ₹240 <span class="adv">(Adverse)</span> — Workers were paid at a higher rate than standard.</div>
+      </div>
+      <div class="step"><span class="step-num">4</span> <strong>Labour Efficiency Variance (LEV)</strong><br>
+        <span class="formula-pill">LEV = SR × (SH − AH) = 5 × (500 − 480) = 5 × 20</span>
+        <div class="ans-highlight">LEV = ₹100 <span class="fav">(Favourable)</span> — Workers completed the job in fewer hours than standard.</div>
+      </div>
+      <div class="step"><span class="step-num">5</span> <strong>Verification</strong><br>
+        <span class="formula-pill">LCV = LRV + LEV = ₹240 (A) + ₹100 (F) = ₹140 (A) ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 6 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 6 · Cost Sheet Preparation</span><span class="badge b-amber" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Raw materials consumed: ₹40,000 | Direct wages: ₹20,000 | Direct expenses: ₹5,000<br>
+        Factory overhead: 50% of direct wages | Office overhead: ₹8,000 | Selling &amp; distribution OH: ₹7,000<br>
+        Units produced: 1,000 | Units sold: 900 | Selling price per unit: ₹120<br>
+        Prepare a cost sheet and calculate profit.
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Cost Sheet</strong>
+        <div class="table-wrap"><table>
+          <tr><th>Particulars</th><th>₹</th><th>₹</th></tr>
+          <tr><td>Direct Materials (Raw Materials)</td><td>40,000</td><td></td></tr>
+          <tr><td>Direct Wages (Labour)</td><td>20,000</td><td></td></tr>
+          <tr><td>Direct Expenses</td><td>5,000</td><td></td></tr>
+          <tr><td><strong>PRIME COST</strong></td><td></td><td><strong>65,000</strong></td></tr>
+          <tr><td>Factory Overhead (50% × ₹20,000)</td><td>10,000</td><td></td></tr>
+          <tr><td><strong>WORKS COST (Cost of Production for 1,000 units)</strong></td><td></td><td><strong>75,000</strong></td></tr>
+          <tr><td>Office &amp; Administration Overhead</td><td>8,000</td><td></td></tr>
+          <tr><td><strong>COST OF PRODUCTION (1,000 units)</strong></td><td></td><td><strong>83,000</strong></td></tr>
+          <tr><td>Cost per unit = 83,000 ÷ 1,000 = ₹83</td><td></td><td></td></tr>
+          <tr><td>Cost of Goods Sold (900 units × ₹83)</td><td>74,700</td><td></td></tr>
+          <tr><td>Selling &amp; Distribution Overhead</td><td>7,000</td><td></td></tr>
+          <tr><td><strong>COST OF SALES</strong></td><td></td><td><strong>81,700</strong></td></tr>
+          <tr><td>Sales (900 × ₹120)</td><td>1,08,000</td><td></td></tr>
+          <tr><td><strong>PROFIT</strong></td><td></td><td><strong>26,300</strong></td></tr>
+        </table></div>
+      </div>
+      <div class="ans-highlight">✓ Profit = ₹26,300 | Cost of Production per unit = ₹83 | Closing Stock = 100 units × ₹83 = ₹8,300</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM 7 -->
+  <div class="problem-card">
+    <div class="problem-header"><span>Problem 7 · Cash Budget (3 Months)</span><span class="badge b-amber" style="color:#fff;background:rgba(255,255,255,0.2)">10 Marks</span></div>
+    <div class="problem-body">
+      <div class="problem-given"><strong>Given Data</strong>
+        Opening cash balance (January): ₹20,000<br>
+        Expected Sales: Jan ₹80,000 | Feb ₹1,00,000 | Mar ₹90,000<br>
+        Collection: 50% in month of sale, 50% in following month<br>
+        Purchases: Jan ₹38,000 | Feb ₹50,000 | Mar ₹45,000 (all paid in same month)<br>
+        Wages: ₹15,000 per month | Overhead: ₹8,000 p.m. (includes depreciation ₹2,000; so cash overhead = ₹6,000)<br>
+        Prepare Cash Budget for January, February and March.
+      </div>
+      <div class="step"><span class="step-num">1</span> <strong>Calculate Cash Receipts from Sales</strong><br>
+        Jan receipts: 50% of Jan sales = 50% × 80,000 = ₹40,000<br>
+        Feb receipts: 50% of Feb + 50% of Jan = 50,000 + 40,000 = ₹90,000<br>
+        Mar receipts: 50% of Mar + 50% of Feb = 45,000 + 50,000 = ₹95,000
+      </div>
+      <div class="step"><span class="step-num">2</span> <strong>Cash Budget</strong>
+        <div class="table-wrap"><table>
+          <tr><th>Particulars</th><th>January ₹</th><th>February ₹</th><th>March ₹</th></tr>
+          <tr><td><strong>Opening Balance</strong></td><td>20,000</td><td>1,000</td><td>20,000</td></tr>
+          <tr><td>Add: Receipts from Debtors (Sales)</td><td>40,000</td><td>90,000</td><td>95,000</td></tr>
+          <tr><td><strong>(A) Total Cash Available</strong></td><td><strong>60,000</strong></td><td><strong>91,000</strong></td><td><strong>1,15,000</strong></td></tr>
+          <tr><td>Less: Purchases paid</td><td>38,000</td><td>50,000</td><td>45,000</td></tr>
+          <tr><td>Less: Wages paid</td><td>15,000</td><td>15,000</td><td>15,000</td></tr>
+          <tr><td>Less: Overhead paid (cash)</td><td>6,000</td><td>6,000</td><td>6,000</td></tr>
+          <tr><td><strong>(B) Total Payments</strong></td><td><strong>59,000</strong></td><td><strong>71,000</strong></td><td><strong>66,000</strong></td></tr>
+          <tr><td><strong>Closing Balance (A − B)</strong></td><td><strong>1,000</strong></td><td><strong>20,000</strong></td><td><strong>49,000</strong></td></tr>
+        </table></div>
+      </div>
+      <div class="ans-highlight">✓ Closing balances: January ₹1,000 | February ₹20,000 | March ₹49,000<br>Note: Depreciation (₹2,000) is excluded from cash payments as it is a non-cash item.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end layout -->
+
+<script>
+var titles = {
+  home:'Home',intro:'Introduction to Cost Accounting',classification:'Cost Classification',
+  costsheet:'Cost Sheet',job:'Job & Batch Costing',contract:'Contract Costing',
+  process:'Process Costing',service:'Service Costing',budget:'Budgets & Budgetary Control',
+  standard:'Standard Costing',variance:'Variance Analysis',definitions:'2-Mark Definitions',
+  formulas:'Formula Sheet',problems:'Solved Problems'
+};
+
+// ----- Subject-level navigation -----
+function openSubject(id){
+  // Only 'costing' has content for now
+  if(id !== 'costing') return;
+  document.getElementById('subjects-page').classList.add('hidden');
+  var app = document.getElementById('subject-app');
+  app.classList.add('active');
+  show('home', document.querySelector('#sidebar .nav-item'));
+  window.scrollTo(0,0);
+}
+
+// ----- Live exam countdown -----
+function refreshCountdowns(){
+  var today = new Date();
+  today.setHours(0,0,0,0);
+  var nextReadyCard = null;
+  var nextReadyDelta = Infinity;
+  document.querySelectorAll('#subjectsGrid .subject-card').forEach(function(card){
+    var el = card.querySelector('.sc-countdown');
+    if(!el) return;
+    var d = el.getAttribute('data-d');
+    if(!d) return;
+    var target = new Date(d + 'T00:00:00');
+    var diff = Math.round((target - today) / 86400000);
+    var txt, cls;
+    if(diff < 0){ txt = 'Done'; cls = 'past'; }
+    else if(diff === 0){ txt = 'Today'; cls = 'today'; }
+    else if(diff === 1){ txt = 'Tomorrow'; cls = 'tomorrow'; }
+    else if(diff <= 7){ txt = 'In ' + diff + ' days'; cls = 'upcoming'; }
+    else { txt = 'In ' + diff + ' days'; cls = ''; }
+    el.textContent = txt;
+    el.className = 'sc-countdown ' + cls;
+    // Track soonest non-locked card for the "NEXT UP" highlight
+    if(!card.classList.contains('locked') && diff >= 0 && diff < nextReadyDelta){
+      nextReadyDelta = diff;
+      nextReadyCard = card;
+    }
+  });
+  document.querySelectorAll('.urgent-next').forEach(function(c){ c.classList.remove('urgent-next'); });
+  if(nextReadyCard) nextReadyCard.classList.add('urgent-next');
+}
+function backToSubjects(){
+  document.getElementById('subject-app').classList.remove('active');
+  document.getElementById('subjects-page').classList.remove('hidden');
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+function filterSubjects(q){
+  q = (q||'').toLowerCase().trim();
+  var cards = document.querySelectorAll('#subjectsGrid .subject-card');
+  var visible = 0;
+  cards.forEach(function(c){
+    var n = (c.getAttribute('data-name')||'') + ' ' + (c.querySelector('h4')?c.querySelector('h4').textContent.toLowerCase():'');
+    var match = !q || n.toLowerCase().indexOf(q) !== -1;
+    c.style.display = match ? '' : 'none';
+    if(match) visible++;
+  });
+  var lbl = document.getElementById('subjectCount');
+  if(lbl) lbl.textContent = visible + (visible===1?' subject':' subjects');
+}
+
+// ----- Within-subject navigation (existing) -----
+function show(id, el){
+  document.querySelectorAll('.section-page').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  var el2 = document.getElementById(id);
+  if(el2) el2.classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('topbar-title').textContent = titles[id] || id;
+  window.scrollTo(0,0);
+  closeSidebar();
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+function searchContent(q){
+  if(!q){show('home',null);return}
+  q=q.toLowerCase();
+  var keys=Object.keys(titles);
+  for(var k of keys){
+    if(titles[k].toLowerCase().includes(q)){show(k,null);return}
+  }
+}
+// Quick chips in hero
+document.querySelectorAll('.chip').forEach(c=>c.style.cursor='pointer');
+
+// Initial countdown render + hourly refresh so dates stay correct
+refreshCountdowns();
+setInterval(refreshCountdowns, 60*60*1000);
+</script>
+</body>
+</html>
